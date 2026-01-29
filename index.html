@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$ALONE - 天台吹风俱乐部</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Noto+Sans+SC:wght@300;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary-red: #dc2626; /* 更深一点的红色，在白底上更清晰 */
+            --bg-color: #ffffff;
+            --text-main: #1f2937;
+            --text-sub: #4b5563;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+        }
+        .header-font { font-family: 'Orbitron', sans-serif; }
+
+        .neon-border {
+            border: 1px solid var(--primary-red);
+            box-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+        }
+
+        /* 白色卡片风格 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(220, 38, 38, 0.1);
+        }
+
+        /* 呼吸灯效果 */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+            50% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.3); }
+            100% { box-shadow: 0 0 0 rgba(220, 38, 38, 0); }
+        }
+        .pulse-card { animation: pulse 3s infinite; }
+    </style>
+</head>
+<body>
+
+    <nav class="flex justify-between items-center px-6 py-6 max-w-7xl mx-auto">
+        <div class="header-font text-3xl font-black text-red-600 tracking-tighter italic">ALONE</div>
+        <div class="flex items-center space-x-4">
+            <button onclick="copyCA()" class="neon-border bg-white px-4 py-2 rounded-lg text-xs font-mono text-red-600 hover:bg-red-600 hover:text-white transition font-bold">
+                CA: 0x7d7a...4444 (点击复制)
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+            <div>
+                <div class="inline-flex items-center bg-red-100 border border-red-200 px-3 py-1 rounded-full mb-6">
+                    <span class="relative flex h-2 w-2 mr-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+                    </span>
+                    <span class="text-red-600 text-xs font-bold uppercase tracking-widest">天台实时风速：8级</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-black mb-6 leading-none tracking-tight text-gray-900">
+                    全家都在狂欢<br>
+                    <span class="text-red-600">只有我在吹风</span>
+                </h1>
+
+                <p class="text-gray-600 text-lg mb-10 max-w-lg leading-relaxed">
+                    “他们在现实的沃土里收割黄金，我在数字的荒原里守护这串唯一的代码。”
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="https://four.meme/token/0x7d7a5db4fcc26ba476035ca388620c297b264444" target="_blank" class="bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-black text-center shadow-lg shadow-red-200 transition-all active:scale-95">
+                        去上天台 (BUY $ALONE)
+                    </a>
+                    <div class="glass-card px-6 py-4 rounded-xl flex items-center justify-center bg-gray-50">
+                        <span class="text-gray-500 text-sm">心情：</span>
+                        <span class="text-gray-900 font-bold ml-2">心如止水 (已麻木)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative group rounded-2xl overflow-hidden shadow-xl ring-1 ring-gray-100">
+                <img src="https://placehold.co/600x400/f3f4f6/9ca3af?text=请替换为你的图片链接" alt="Family Win vs Me Loss" class="w-full h-auto object-cover transform group-hover:scale-105 transition duration-500">
+            </div>
+        </div>
+
+        <section class="mb-20">
+            <div class="header-font text-xl font-bold mb-6 flex items-center text-gray-900">
+                <span class="w-8 h-px bg-red-600 mr-4"></span>
+                MARKET DATA
+            </div>
+            <div class="glass-card p-2 rounded-2xl overflow-hidden pulse-card bg-white">
+                <iframe
+                    src="https://dexscreener.com/bsc/0x7d7a5db4fcc26ba476035ca388620c297b264444?embed=1&theme=light"
+                    style="width: 100%; height: 500px; border: none;">
+                </iframe>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+            <div class="glass-card p-8 rounded-2xl text-center bg-white">
+                <div class="text-gray-500 text-sm mb-2 font-medium">奶奶/爸爸 (黄金/股市)</div>
+                <div class="text-4xl font-black text-green-500">+300%</div>
+                <p class="text-xs text-gray-400 mt-4 font-light italic">“姜还是老的辣”</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-center bg-white">
+                <div class="text-gray-500 text-sm mb-2 font-medium">弟弟 (AI/英伟达)</div>
+                <div class="text-4xl font-black text-blue-500">+400%</div>
+                <p class="text-xs text-gray-400 mt-4 font-light italic">“科技改变命运”</p>
+            </div>
+            <div class="glass-card p-8 rounded-2xl text-center border-red-200 bg-red-50">
+                <div class="text-red-600 text-sm mb-2 font-bold">我 ($ALONE)</div>
+                <div class="text-4xl font-black text-red-600">-90%</div>
+                <p class="text-xs text-red-500 mt-4 font-light italic">“在天台优雅吹风”</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-12 bg-gray-50 border-t border-gray-100">
+        <p class="text-gray-400 text-[10px] tracking-[0.5em] uppercase mb-4">Official Contract Address</p>
+        <p class="font-mono text-gray-700 text-sm mb-8 font-bold bg-gray-100 inline-block px-4 py-2 rounded-lg">0x7d7a5db4fcc26ba476035ca388620c297b264444</p>
+        <div class="flex justify-center space-x-8 text-gray-400">
+            <a href="#" class="text-sm hover:text-red-600 transition">Telegram</a>
+            <a href="#" class="text-sm hover:text-red-600 transition">Twitter</a>
+            <a href="#" class="text-sm hover:text-red-600 transition">BscScan</a>
+        </div>
+    </footer>
+
+    <script>
+        function copyCA() {
+            const ca = '0x7d7a5db4fcc26ba476035ca388620c297b264444';
+            navigator.clipboard.writeText(ca);
+            Swal.fire({
+                title: '复制成功',
+                text: '合约已在剪贴板，注意仓位，别真跳楼！',
+                icon: 'success',
+                confirmButtonColor: '#dc2626'
+            });
+        }
+    </script>
+</body>
+</html>
